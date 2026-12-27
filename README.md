@@ -18,7 +18,7 @@
 | --- | --- |
 | `index.html` `compare.html` `method.html` `verify.html` `games/*.html` | 14 个静态页面，无框架、无构建依赖 |
 | `assets/boards/` | 206 张看板（WebP，1600 宽，深浅两套） |
-| `assets/hero.*` | 首页 10 秒数据动画（MP4 / WebM） |
+| `assets/hero.*` | 旧版首页 10 秒动画（归档保留；第四版起首屏改用交互式 10 × 9 热力矩阵） |
 | `data/9model/` | 9 个模型的痛点数据（每款 9 格 + 8 个跨游戏原型） |
 | `data/dims/` | 42 个维度的数据（每款 43 格） |
 | `data/store/` | App Store iTunes Lookup 接口的原始返回（2026-12-14） |
@@ -29,8 +29,9 @@
 ```bash
 node _src/build.js            # 生成 14 个页面
 node _src/smoke.js            # 体检：报错 / 断链 / 缺图 / 溢出 / 交互
-node _src/video.js            # 重渲染首页视频（需要 ffmpeg）
 ```
+
+第四版视觉采用 Apple-keynote / bento 风格：深色玻璃 Dock、大字号标题、首屏 10 × 9 热力矩阵、游戏图标体检卡；深浅两套主题均可读。`_src/video.js` 仍保留旧版首页动画的重渲染脚本（需要 ffmpeg），第四版页面不再引用。
 
 脚本依赖 Playwright（`NODE_PATH` 指向全局安装目录）。
 
